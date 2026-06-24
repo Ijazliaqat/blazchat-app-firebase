@@ -5,13 +5,6 @@ import { useAuth } from "../../contexts/AuthContext";
 import AvatarUpload from "./AvatarUpload";
 import LoadingSpinner from "../ui/LoadingSpinner";
 
-/**
- * ProfilePage -- Full profile editing view.
- *
- * Displays user avatar (with AvatarUpload), editable display name,
- * read-only email, and a save button that persists changes via
- * updateUserProfile from AuthContext.
- */
 export default function ProfilePage() {
   const { user, loading: authLoading, updateUserProfile } = useAuth();
 

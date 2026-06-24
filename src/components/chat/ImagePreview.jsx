@@ -1,14 +1,5 @@
 import { X } from "lucide-react";
 
-/**
- * ImagePreview -- Thumbnail preview of a selected image before sending.
- *
- * Props
- * ─────
- * src      : string        – data URL or object URL for the preview
- * fileName : string | null – original file name
- * onRemove : () => void    – removes the selected image
- */
 export default function ImagePreview({ src, fileName, onRemove }) {
   return (
     <div className="mb-3 flex items-center gap-3 rounded-lg border border-navy-600 bg-navy-900 p-2">

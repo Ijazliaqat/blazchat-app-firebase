@@ -4,14 +4,6 @@ import { useChatRooms } from "../../hooks/useChatRooms";
 import RoomCard from "./RoomCard";
 import CreateRoomModal from "./CreateRoomModal";
 
-/**
- * RoomList -- Renders all available chat rooms and a "Create Room" button.
- *
- * Props
- * ─────
- * onRoomSelect : () => void  – called after a room card is clicked
- *                               (used to close the mobile sidebar)
- */
 export default function RoomList({ onRoomSelect }) {
   const { rooms, loading } = useChatRooms();
   const [showModal, setShowModal] = useState(false);

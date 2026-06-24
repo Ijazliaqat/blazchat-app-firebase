@@ -2,21 +2,6 @@ import { useEffect, useRef } from "react";
 import { Loader2, ChevronUp } from "lucide-react";
 import MessageBubble from "./MessageBubble";
 
-/**
- * MessageList -- Scrollable container for chat messages.
- *
- * Auto-scrolls to the bottom when new messages arrive.
- * Shows a "Load older messages" button at the top when more history exists.
- *
- * Props
- * ─────
- * messages       : Array<object>
- * loading        : boolean
- * hasMore        : boolean
- * onLoadOlder    : () => void
- * onDelete       : (messageId: string) => void
- * currentUserId  : string | undefined
- */
 export default function MessageList({
   messages,
   loading,

@@ -3,7 +3,6 @@ import { Flame } from "lucide-react";
 export default function AuthLayout({ children }) {
   return (
     <div className="flex min-h-screen">
-      {/* Left side - branding (hidden on mobile) */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-gray-900 via-indigo-950 to-indigo-900 flex-col items-center justify-center p-12">
         <div className="max-w-md text-center">
           <div className="flex items-center justify-center mb-8">
@@ -25,9 +24,7 @@ export default function AuthLayout({ children }) {
         </div>
       </div>
 
-      {/* Right side - form */}
       <div className="flex flex-1 flex-col bg-gray-900 lg:w-1/2">
-        {/* Mobile branding header (visible only on mobile) */}
         <div className="flex items-center gap-3 p-6 lg:hidden">
           <div className="p-2 bg-indigo-600/20 rounded-xl border border-indigo-500/30">
             <Flame className="w-6 h-6 text-indigo-400" />

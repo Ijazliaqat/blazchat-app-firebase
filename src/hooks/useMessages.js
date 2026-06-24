@@ -16,23 +16,7 @@ import { db } from "../firebase";
 
 const PAGE_SIZE = 50;
 
-/**
- * useMessages – Real-time messages hook for a single chat room.
- *
- * Subscribes to the latest PAGE_SIZE messages and exposes a
- * `loadOlderMessages` function for backwards pagination.
- * `sendMessage` uses a WriteBatch so the new message document and
- * the parent room's `lastMessage` field are updated atomically.
- *
- * @param {string | null} roomId
- * @returns {{
- *   messages:          Array<object>,
- *   loading:           boolean,
- *   sendMessage:       (roomId: string, text: string, user: object, imageUrl?: string | null) => Promise<void>,
- *   loadOlderMessages: () => Promise<void>,
- *   hasMore:           boolean
- * }}
- */
+
 export function useMessages(roomId) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -41,7 +25,7 @@ export function useMessages(roomId) {
   // Cursor pointing to the oldest message currently loaded.
   const oldestSnapshotRef = useRef(null);
 
-  // ---- Real-time listener for the latest PAGE_SIZE messages ---------------
+  // Real-time listener for the latest PAGE_SIZE messages
   useEffect(() => {
     if (!roomId) {
       setMessages([]);
@@ -86,7 +70,7 @@ export function useMessages(roomId) {
     return () => unsubscribe();
   }, [roomId]);
 
-  // ---- Backwards pagination -----------------------------------------------
+  // Backwards pagination
   const loadOlderMessages = useCallback(async () => {
     if (!roomId || !oldestSnapshotRef.current || !hasMore) return;
 
@@ -121,7 +105,7 @@ export function useMessages(roomId) {
     setMessages((prev) => [...olderMsgs, ...prev]);
   }, [roomId, hasMore]);
 
-  // ---- Send a message (batched write) -------------------------------------
+  // Send a message (batched write) 
   const sendMessage = useCallback(
     async (targetRoomId, text, user, imageUrl = null) => {
       const rid = targetRoomId || roomId;

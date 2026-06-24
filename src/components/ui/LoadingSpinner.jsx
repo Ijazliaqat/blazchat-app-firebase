@@ -1,8 +1,4 @@
-/**
- * LoadingSpinner -- Reusable animated spinner component.
- *
- * @param {{ size?: "sm" | "md" | "lg" }} props
- */
+
 export default function LoadingSpinner({ size = "md" }) {
   const sizeClasses = {
     sm: "w-5 h-5",

@@ -1,18 +1,10 @@
 import { Trash2 } from "lucide-react";
+import { usePresenceMap } from "../../contexts/PresenceContext";
+import OnlineIndicator from "../ui/OnlineIndicator";
 
-/**
- * MessageBubble -- A single chat message.
- *
- * Own messages  : indigo bg, right-aligned.
- * Other messages: navy-700 bg, left-aligned, shows sender name.
- *
- * Props
- * ─────
- * message  : { id, text, senderId, senderName, imageUrl?, timestamp, type? }
- * isOwn    : boolean
- * onDelete : () => void   -- only callable for own messages
- */
 export default function MessageBubble({ message, isOwn, onDelete }) {
+  const { isOnline } = usePresenceMap();
+
   const formatTime = (ts) => {
     if (!ts) return "";
     const date = ts.toDate ? ts.toDate() : new Date(ts);
@@ -33,10 +25,11 @@ export default function MessageBubble({ message, isOwn, onDelete }) {
             : "bg-navy-700 text-gray-100 rounded-bl-md"
         }`}
       >
-        {/* Sender name (others only) */}
+        {/* Sender name + online status (others only) */}
         {!isOwn && message.senderName && (
-          <p className="mb-0.5 text-xs font-semibold text-indigo-400">
+          <p className="mb-0.5 flex items-center gap-1.5 text-xs font-semibold text-indigo-400">
             {message.senderName}
+            <OnlineIndicator online={isOnline(message.senderId)} size="sm" />
           </p>
         )}
 

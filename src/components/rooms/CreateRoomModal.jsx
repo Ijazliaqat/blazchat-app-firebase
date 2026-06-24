@@ -3,13 +3,6 @@ import { X, Loader2 } from "lucide-react";
 import { useChatRooms } from "../../hooks/useChatRooms";
 import { useAuth } from "../../contexts/AuthContext";
 
-/**
- * CreateRoomModal -- Overlay modal for creating a new chat room.
- *
- * Props
- * ─────
- * onClose : () => void
- */
 export default function CreateRoomModal({ onClose }) {
   const { createRoom } = useChatRooms();
   const { user } = useAuth();

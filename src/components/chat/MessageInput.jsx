@@ -1,23 +1,19 @@
 import { useState, useRef } from "react";
 import { Send, Image as ImageIcon, Loader2 } from "lucide-react";
 import { useStorage } from "../../hooks/useStorage";
+import { compressImage } from "../../utils/compressImage";
 import ImagePreview from "./ImagePreview";
 
-/**
- * MessageInput -- Text input with send and image upload functionality.
- *
- * Props
- * ─────
- * onSend : (text: string, imageUrl?: string) => Promise<void>
- */
-export default function MessageInput({ onSend }) {
+export default function MessageInput({ roomId, onSend }) {
   const [text, setText] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(null);
 
   const fileInputRef = useRef(null);
-  const { uploadFile, uploading, uploadProgress, downloadURL } = useStorage();
+  const { uploadFile, uploading, uploadProgress, error: uploadError } =
+    useStorage();
 
   /** Open the hidden file picker. */
   const handleImageClick = () => {
@@ -35,6 +31,7 @@ export default function MessageInput({ onSend }) {
       return;
     }
 
+    setSendError(null);
     setImageFile(file);
 
     // Generate a local preview URL
@@ -58,13 +55,18 @@ export default function MessageInput({ onSend }) {
     if (!trimmedText && !imageFile) return;
 
     setSending(true);
+    setSendError(null);
     try {
       let imageUrl = null;
 
       // Upload image first if one is selected
       if (imageFile) {
-        const path = `chat-images/${Date.now()}_${imageFile.name}`;
-        imageUrl = await uploadFile(path, imageFile);
+        // Compress before upload to save bandwidth/storage.
+        const compressed = await compressImage(imageFile);
+        // Path must match storage rules: chat-images/{roomId}/{fileName}
+        const safeName = imageFile.name.replace(/[^\w.\-]/g, "_");
+        const path = `chat-images/${roomId}/${Date.now()}_${safeName}`;
+        imageUrl = await uploadFile(path, compressed);
       }
 
       await onSend(trimmedText, imageUrl);
@@ -75,6 +77,7 @@ export default function MessageInput({ onSend }) {
       setImagePreview(null);
     } catch (err) {
       console.error("Failed to send message:", err);
+      setSendError("Failed to send. Please try again.");
     } finally {
       setSending(false);
     }
@@ -99,6 +102,11 @@ export default function MessageInput({ onSend }) {
           fileName={imageFile?.name}
           onRemove={handleRemoveImage}
         />
+      )}
+
+      {/* Error message */}
+      {(sendError || uploadError) && (
+        <p className="mb-2 text-xs text-red-400">{sendError || uploadError}</p>
       )}
 
       {/* Upload progress bar */}

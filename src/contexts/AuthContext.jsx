@@ -92,10 +92,15 @@ export function AuthProvider({ children }) {
   async function logout() {
     if (auth.currentUser) {
       const userRef = doc(db, "users", auth.currentUser.uid);
-      await updateDoc(userRef, {
-        online: false,
-        lastSeen: serverTimestamp(),
-      });
+      try {
+        await updateDoc(userRef, {
+          online: false,
+          lastSeen: serverTimestamp(),
+        });
+      } catch (err) {
+        // Best-effort presence update; never block sign-out on it.
+        console.error("Failed to set offline on logout:", err);
+      }
     }
     await signOut(auth);
   }

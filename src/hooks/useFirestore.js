@@ -9,27 +9,11 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase";
 
-/**
- * useFirestore – Generic CRUD hook for Firestore documents.
- *
- * Every helper accepts a `collectionPath` string so callers are not
- * coupled to a specific collection.  All operations set `loading` while
- * in-flight and surface errors.
- *
- * @returns {{
- *   addDocument:    (collectionPath: string, data: object) => Promise<import("firebase/firestore").DocumentReference>,
- *   getDocument:    (collectionPath: string, id: string)   => Promise<object | null>,
- *   updateDocument: (collectionPath: string, id: string, data: object) => Promise<void>,
- *   deleteDocument: (collectionPath: string, id: string) => Promise<void>,
- *   loading: boolean,
- *   error: string | null
- * }}
- */
 export function useFirestore() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // ---- Add ---------------------------------------------------------------
+  // Add
   const addDocument = useCallback(async (collectionPath, data) => {
     setLoading(true);
     setError(null);
@@ -45,7 +29,7 @@ export function useFirestore() {
     }
   }, []);
 
-  // ---- Get ---------------------------------------------------------------
+  // Get
   const getDocument = useCallback(async (collectionPath, id) => {
     setLoading(true);
     setError(null);
@@ -64,7 +48,7 @@ export function useFirestore() {
     }
   }, []);
 
-  // ---- Update ------------------------------------------------------------
+  // Update
   const updateDocument = useCallback(async (collectionPath, id, data) => {
     setLoading(true);
     setError(null);
@@ -79,7 +63,7 @@ export function useFirestore() {
     }
   }, []);
 
-  // ---- Delete ------------------------------------------------------------
+  // Delete
   const deleteDocument = useCallback(async (collectionPath, id) => {
     setLoading(true);
     setError(null);

@@ -1,16 +1,14 @@
 import { useEffect } from "react";
 import { doc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase";
+import { HEARTBEAT_INTERVAL_MS } from "../utils/presence";
 
 /**
- * usePresence – Fire-and-forget side-effect hook that keeps the
- * current user's Firestore document in sync with their online /
- * offline state.
- *
- * On mount  → sets `online: true`
- * On unmount / beforeunload → sets `online: false`, `lastSeen: serverTimestamp()`
- *
- * @param {string | null | undefined} uid - The currently authenticated user's UID.
+ * Keeps the signed-in user's presence fresh via a periodic heartbeat.
+ * Writes `online` + `lastSeen` on mount, every HEARTBEAT_INTERVAL_MS while
+ * the tab is visible, and on visibility/unload changes. Combined with the
+ * lastSeen threshold in utils/presence, this stays correct even when an
+ * "offline" write is missed (crash, lost connection, killed tab).
  */
 export function usePresence(uid) {
   useEffect(() => {
@@ -18,33 +16,36 @@ export function usePresence(uid) {
 
     const userRef = doc(db, "users", uid);
 
-    // ---- Go online -------------------------------------------------------
-    const goOnline = () => {
-      updateDoc(userRef, { online: true }).catch((err) =>
-        console.error("usePresence goOnline error:", err)
+    const beat = (online) => {
+      updateDoc(userRef, { online, lastSeen: serverTimestamp() }).catch((err) =>
+        // Expected to fail right after sign-out (rules deny); harmless.
+        console.error("usePresence heartbeat error:", err)
       );
     };
 
-    // ---- Go offline ------------------------------------------------------
-    const goOffline = () => {
-      updateDoc(userRef, {
-        online: false,
-        lastSeen: serverTimestamp(),
-      }).catch((err) =>
-        console.error("usePresence goOffline error:", err)
-      );
+    // Immediate beat so the user shows online without waiting a full interval.
+    beat(true);
+
+    // Periodic heartbeat -- only while the tab is actually visible.
+    const intervalId = setInterval(() => {
+      if (document.visibilityState === "visible") beat(true);
+    }, HEARTBEAT_INTERVAL_MS);
+
+    // Reflect tab focus changes immediately.
+    const handleVisibility = () => {
+      beat(document.visibilityState === "visible");
     };
+    document.addEventListener("visibilitychange", handleVisibility);
 
-    // Set online immediately
-    goOnline();
+    // Best-effort offline marker when the tab closes.
+    const handleUnload = () => beat(false);
+    window.addEventListener("beforeunload", handleUnload);
 
-    // Listen for the tab/window closing
-    window.addEventListener("beforeunload", goOffline);
-
-    // Cleanup: unsubscribe the event listener and mark offline
     return () => {
-      window.removeEventListener("beforeunload", goOffline);
-      goOffline();
+      clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("beforeunload", handleUnload);
+      beat(false);
     };
   }, [uid]);
 }

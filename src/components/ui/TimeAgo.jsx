@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import { formatDate } from "../../utils/formatDate";
 
-/**
- * TimeAgo -- Displays a relative time string that auto-updates every
- * 60 seconds for recent timestamps.
- *
- * @param {{ timestamp: import("firebase/firestore").Timestamp | Date | null }} props
- */
 export default function TimeAgo({ timestamp }) {
   const [display, setDisplay] = useState(() => formatDate(timestamp));
 

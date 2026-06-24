@@ -1,11 +1,4 @@
-/**
- * OnlineIndicator -- Small dot that shows online/offline status.
- *
- * Green (emerald-500) when online with a subtle pulse animation,
- * gray-500 when offline.
- *
- * @param {{ online?: boolean, size?: "sm" | "md" | "lg" }} props
- */
+
 export default function OnlineIndicator({ online = false, size = "md" }) {
   const sizeClasses = {
     sm: "w-2 h-2",

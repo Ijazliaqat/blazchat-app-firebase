@@ -1,23 +1,8 @@
-/**
- * formatDate - Converts a Firestore Timestamp or JS Date into a
- * human-readable string with relative time for recent dates.
- *
- * Examples:
- *   - Just now        (< 1 minute ago)
- *   - 5 minutes ago   (< 1 hour ago)
- *   - 2 hours ago     (< today midnight)
- *   - Yesterday 3:42 PM
- *   - Mar 12, 2025 9:15 AM
- */
 
-/**
- * @param {import("firebase/firestore").Timestamp | Date | {seconds: number} | null} timestamp
- * @returns {string}
- */
 export function formatDate(timestamp) {
   if (!timestamp) return "";
 
-  // Normalize to a JS Date -------------------------------------------------
+  // Normalize to a JS Date
   let date;
   if (typeof timestamp.toDate === "function") {
     // Firestore Timestamp
@@ -37,7 +22,7 @@ export function formatDate(timestamp) {
   const diffMinutes = Math.floor(diffSeconds / 60);
   const diffHours = Math.floor(diffMinutes / 60);
 
-  // ---- Relative time for "today" ------------------------------------------
+  // Relative time for "today"
   const isToday =
     date.getDate() === now.getDate() &&
     date.getMonth() === now.getMonth() &&
@@ -51,7 +36,7 @@ export function formatDate(timestamp) {
     return `${diffHours} hour${diffHours === 1 ? "" : "s"} ago`;
   }
 
-  // ---- Yesterday -----------------------------------------------------------
+  // Yesterday
   const yesterday = new Date(now);
   yesterday.setDate(yesterday.getDate() - 1);
 
@@ -70,7 +55,7 @@ export function formatDate(timestamp) {
     return `Yesterday ${timeString}`;
   }
 
-  // ---- Older dates ---------------------------------------------------------
+  // Older dates
   const dateString = date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",

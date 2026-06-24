@@ -1,14 +1,11 @@
 import { Menu, Flame, Users } from "lucide-react";
+import { usePresenceMap } from "../../contexts/PresenceContext";
+import OnlineIndicator from "../ui/OnlineIndicator";
 
-/**
- * Header -- Top bar for the chat area.
- *
- * Props
- * ─────
- * room          : object | null   – current room data
- * onMenuToggle  : () => void      – opens the mobile sidebar drawer
- */
 export default function Header({ room, onMenuToggle }) {
+  const { isOnline } = usePresenceMap();
+  const onlineCount = room?.members?.filter((uid) => isOnline(uid)).length ?? 0;
+
   return (
     <header className="flex items-center gap-3 border-b border-navy-700 bg-navy-800 px-4 py-3 lg:px-6">
       {/* Hamburger -- mobile only */}
@@ -31,6 +28,12 @@ export default function Header({ room, onMenuToggle }) {
               <span className="flex items-center gap-1 rounded-full bg-navy-700 px-2.5 py-0.5 text-xs text-gray-400">
                 <Users className="w-3 h-3" />
                 {room.members.length}
+              </span>
+            )}
+            {onlineCount > 0 && (
+              <span className="flex items-center gap-1.5 rounded-full bg-navy-700 px-2.5 py-0.5 text-xs text-emerald-400">
+                <OnlineIndicator online size="sm" />
+                {onlineCount} online
               </span>
             )}
           </div>

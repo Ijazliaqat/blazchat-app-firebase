@@ -14,7 +14,6 @@ export default function GoogleSignIn() {
       await loginWithGoogle();
     } catch (err) {
       if (err.code === "auth/popup-closed-by-user") {
-        // User closed the popup — no error needed
         return;
       }
       if (err.code === "auth/cancelled-popup-request") {

@@ -9,14 +9,7 @@ import MessageList from "./MessageList";
 import MessageInput from "./MessageInput";
 import EmptyChat from "./EmptyChat";
 
-/**
- * ChatWindow -- Main chat area container.
- *
- * Props
- * ─────
- * roomId        : string | undefined  – current room ID from URL params
- * onMenuToggle  : () => void          – opens the mobile sidebar drawer
- */
+
 export default function ChatWindow({ roomId, onMenuToggle }) {
   const { user } = useAuth();
   const { rooms } = useChatRooms();
@@ -75,7 +68,7 @@ export default function ChatWindow({ roomId, onMenuToggle }) {
       />
 
       {/* Input area -- pinned to bottom */}
-      <MessageInput onSend={handleSend} />
+      <MessageInput roomId={roomId} onSend={handleSend} />
     </div>
   );
 }

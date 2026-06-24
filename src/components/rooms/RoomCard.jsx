@@ -1,14 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { Hash } from "lucide-react";
 
-/**
- * RoomCard -- A single room entry in the sidebar list.
- *
- * Props
- * ─────
- * room     : object       – room document from Firestore
- * onSelect : () => void   – callback after navigation (e.g. close mobile drawer)
- */
 export default function RoomCard({ room, onSelect }) {
   const navigate = useNavigate();
   const { roomId } = useParams();

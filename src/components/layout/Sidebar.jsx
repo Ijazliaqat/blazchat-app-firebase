@@ -1,20 +1,12 @@
 import { Flame, LogOut, X } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
+import { usePresenceMap } from "../../contexts/PresenceContext";
+import OnlineIndicator from "../ui/OnlineIndicator";
 import RoomList from "../rooms/RoomList";
 
-/**
- * Sidebar -- Left navigation panel.
- *
- * Desktop : always visible, fixed w-80.
- * Mobile  : overlay drawer controlled by `isOpen` / `onClose` props.
- *
- * Sections (top -> bottom):
- *   1. Logo / app title
- *   2. RoomList (scrollable)
- *   3. Authenticated user info + logout
- */
 export default function Sidebar({ isOpen, onClose }) {
   const { user, logout } = useAuth();
+  const { isOnline } = usePresenceMap();
 
   const handleLogout = async () => {
     try {
@@ -72,18 +64,25 @@ export default function Sidebar({ isOpen, onClose }) {
         {/* ── User info + Logout ──────────────────────────────────── */}
         {user && (
           <div className="flex items-center gap-3 border-t border-navy-700 px-5 py-4">
-            {/* Avatar */}
-            {user.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt={user.displayName || "User"}
-                className="w-9 h-9 rounded-full object-cover ring-2 ring-navy-600"
-              />
-            ) : (
-              <div className="flex w-9 h-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white ring-2 ring-navy-600">
-                {(user.displayName || user.email || "U").charAt(0).toUpperCase()}
-              </div>
-            )}
+            {/* Avatar + online status */}
+            <div className="relative shrink-0">
+              {user.photoURL ? (
+                <img
+                  src={user.photoURL}
+                  alt={user.displayName || "User"}
+                  className="w-9 h-9 rounded-full object-cover ring-2 ring-navy-600"
+                />
+              ) : (
+                <div className="flex w-9 h-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white ring-2 ring-navy-600">
+                  {(user.displayName || user.email || "U")
+                    .charAt(0)
+                    .toUpperCase()}
+                </div>
+              )}
+              <span className="absolute -bottom-0.5 -right-0.5">
+                <OnlineIndicator online={isOnline(user.uid)} size="md" />
+              </span>
+            </div>
 
             {/* Name / email */}
             <div className="min-w-0 flex-1">

@@ -4,18 +4,6 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useStorage } from "../../hooks/useStorage";
 import { compressImage } from "../../utils/compressImage";
 
-/**
- * AvatarUpload -- Circular avatar with a click-to-upload overlay.
- *
- * Displays the current photoURL (or a default User icon).  On click
- * opens a file picker restricted to images.  The selected image is
- * compressed via compressImage, uploaded to `avatars/{uid}` via
- * useStorage, and the resulting download URL is passed to onUpload.
- *
- * A SVG progress ring wraps the avatar during upload.
- *
- * @param {{ photoURL?: string | null, onUpload: (url: string) => void }} props
- */
 export default function AvatarUpload({ photoURL, onUpload }) {
   const { user } = useAuth();
   const { uploadFile, uploadProgress, uploading } = useStorage();

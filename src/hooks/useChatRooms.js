@@ -9,26 +9,13 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase";
 
-/**
- * useChatRooms – Real-time hook that keeps a live, sorted list of
- * chat rooms and exposes a helper to create new ones.
- *
- * Rooms are ordered by `lastMessage.timestamp` descending so the
- * most recently active room appears first.
- *
- * @returns {{
- *   rooms:      Array<object>,
- *   loading:    boolean,
- *   error:      string | null,
- *   createRoom: (name: string, description: string, user: object) => Promise<import("firebase/firestore").DocumentReference>
- * }}
- */
+
 export function useChatRooms() {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // ---- Real-time listener ------------------------------------------------
+  // Real-time listener
   useEffect(() => {
     const roomsRef = collection(db, "rooms");
     const q = query(roomsRef, orderBy("lastMessage.timestamp", "desc"));
@@ -54,7 +41,7 @@ export function useChatRooms() {
     return () => unsubscribe();
   }, []);
 
-  // ---- Create a new room -------------------------------------------------
+  // ---- Create a new room
   const createRoom = useCallback(async (name, description, user) => {
     try {
       const roomsRef = collection(db, "rooms");

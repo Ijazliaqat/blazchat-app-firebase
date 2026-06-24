@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 import { Home } from "lucide-react";
 
-/**
- * NotFoundPage -- 404 error page with a link back to the chat.
- */
 export default function NotFoundPage() {
   return (
     <div className="min-h-screen bg-navy-900 flex items-center justify-center px-4">

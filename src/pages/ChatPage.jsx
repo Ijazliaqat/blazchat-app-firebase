@@ -3,13 +3,6 @@ import { useParams } from "react-router-dom";
 import Sidebar from "../components/layout/Sidebar";
 import ChatWindow from "../components/chat/ChatWindow";
 
-/**
- * ChatPage -- Main application layout.
- *
- * Desktop : sidebar (w-80) + chat area side by side.
- * Mobile  : chat area full-width, sidebar as an overlay drawer
- *           toggled via hamburger in the Header.
- */
 export default function ChatPage() {
   const { roomId } = useParams();
   const [sidebarOpen, setSidebarOpen] = useState(false);
